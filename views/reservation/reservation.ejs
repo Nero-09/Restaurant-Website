@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservation</title>
+
+    <link rel="stylesheet" href="/css/makeReservation.css">
+    <link href='https://fonts.googleapis.com/css?family=Playfair' rel='stylesheet'>
+
+    <script src="script.js"></script>
+</head>
+<body>
+    <%- include('../templates/navBar.ejs'); -%>
+
+    <div class="wrapper">
+
+        <h1>Reservation</h1>
+        <p class="subtitle">Book your table in under a minute. No account needed.</p>
+
+        <% if (locals.error) { %>
+            <p class="error" role="alert"><%= error %></p>
+        <% } %>
+
+        <div class="notice">
+            <span>Up to 6 people per table</span>
+            <span>Reservation cost: Rs. 1200 per table</span>
+        </div>
+
+        <div class="form-container">
+            <form action="/make-reservation" method="POST">
+
+                <div class="field">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" placeholder="Your name" maxlength="55" required>
+                </div>
+
+                <div class="field">
+                    <label for="phone">Phone</label>
+                    <input type="tel" id="phone" name="phone" inputmode="tel" placeholder="98XXXXXXXX" required>
+                </div>
+
+                <div class="field">
+                    <label for="date">Date</label>
+                    <input type="date" id="date" name="date" min="<%= new Date().toISOString().slice(0, 10) %>" required>
+                </div>
+
+                <div class="field">
+                    <label for="time">Time</label>
+                    <select id="time" name="time" required>
+                        <option value="">Select time</option>
+                        <% [['AM', [10, 11]], ['PM', [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]]].forEach(([period, hours]) => { %>
+                            <% hours.forEach(h => { %>
+                                <% ['00', '15', '30', '45'].forEach(m => { %>
+                                    <% const t = String(h).padStart(2, '0') + ':' + m + ' ' + period; %>
+                                    <option value="<%= t %>"><%= t %></option>
+                                <% }); %>
+                            <% }); %>
+                        <% }); %>
+                    </select>
+                </div>
+
+                <div class="field full">
+                    <label for="people">People</label>
+                    <select id="people" name="people" required>
+                        <option value="">Total people</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                    </select>
+                </div>
+
+                <button type="submit">Make Reservation</button>
+
+            </form>
+        </div>
+
+    </div>
+
+    <%- include('../templates/footer.ejs'); -%>
+
+</body>
+</html>

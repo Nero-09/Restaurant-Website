@@ -1,0 +1,40 @@
+<link rel="stylesheet" href="/css/navBar.css">
+
+<nav class="navbar">
+   
+    <div class="navbar-container">
+            
+        <a class="navbar-logo">Logo</a>
+        
+        <button class="navbar-toggle">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+        <ul class="navbar-menu">
+            <li><a href="/">HOME</a></li>
+            <li><a href="/menu">MENU</a></li>
+            <li><a href="/aboutUs">ABOUT US</a></li>
+
+<!-- Logout and login button -->
+<% if(userId){ %>
+    <li class="nav-item-form">
+        <form action="/logout" method="POST" class="logout-form">
+            <button type="submit" class="nav-link-btn">LOGOUT</button>
+        </form>
+    </li>
+<% } %>
+
+<!-- For admin  -->
+<% if(role){ %>
+    <li><a href="/all-reservation">ALL RESERVATION</a></li>
+    <!-- <li><a href="/verified-reservation">VERIFIED RESERVATION</a></li> -->
+<% }else { %>
+            <li><a href="/reservation">RESERVATION</a></li>
+
+
+<% } %> 
+
+</nav>
+
+<script src="/script/navBar.js"></script>

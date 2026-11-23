@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="/css/home.css">
+    <link rel="stylesheet" href="/css/main.css">
+     <link href='https://fonts.googleapis.com/css?family=Playfair' rel='stylesheet'>
+
+    <title>Resturant</title>
+</head>
+
+<body>
+
+    <%- include('templates/navBar.ejs'); -%>
+
+    
+    <div class="wrapper">
+        <img src="https://images.unsplash.com/photo-1657053460900-3a12f32b592f?w=1920&auto=format&fit=crop&q=80&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fHJlc3RhdXJhbnQlMjBmb29kfGVufDB8fDB8fHww" alt="Photo">
+
+        <div class="overlay"></div>
+
+
+        <div class="head">
+            <h1 id="name-restaurant">Restaurant's Name</h1>
+            <h2 id="quote-text">taste you'll remember</h2>
+            <div class="order">
+                <a href="#">ORDER BY CALL</a>
+            </div>
+        </div>
+        
+    </div>
+
+
+<% if (sucess_login && sucess_login.length) { %>
+    <div class="flash flash-success" role="status"><%= sucess_login %></div>
+<% } %>
+
+<% if (sucess_logout && sucess_logout.length) { %>
+    <div class="flash flash-info" role="status"><%= sucess_logout %></div>
+<% } %>
+
+<% if (reservationMade && reservationMade.length) { %>
+    <div class="flash flash-success" role="status"><%= reservationMade %></div>
+<% } %>
+
+
+
+    <div class="menu-intro">
+        
+        <div class="info">
+            <h2 id="title">Our Story</h2>
+            <p id="description">This place started with hunger, curiosity, and a refusal to settle for forgettable food. We cook with real ingredients, a lot just meals. Come hungry. Leave happy. That's the whole idea.
+            </p>
+            <div class="order">
+                <a href="/menu">SEE OUR MENU</a>
+            </div>
+        </div>
+
+        <div class="image-menu">
+            <!-- <img src="https://images.unsplash.com/photo-1556761223-4c4282c73f77?w=1920&auto=format&fit=crop&q=80&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8ZGFyayUyMGZvb2QlMjBwaG90b2dyYXBoeXxlbnwwfHwwfHx8MA%3D%3D"> -->
+            <img src="/photos/momo.png">
+            
+        </div>
+            
+    </div>
+
+
+    <section class="container">
+        <div class="slider-wrapper">
+            <div class="slider">
+                <img id="slide-1" src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=1920&auto=format&fit=crop&q=80&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fHJlc3RhdXJhbnR8ZW58MHwwfDB8fHww" alt="photo"> 
+                <img id="slide-2" src="https://images.unsplash.com/photo-1579027989536-b7b1f875659b?w=1920&auto=format&fit=crop&q=80&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fHJlc3RhdXJhbnR8ZW58MHwwfDB8fHww" alt="photo"> 
+                <img id="slide-3" src="https://images.unsplash.com/photo-1498654896293-37aacf113fd9?w=1920&auto=format&fit=crop&q=80&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mjl8fHJlc3RhdXJhbnR8ZW58MHwwfDB8fHww" alt="photo"> 
+            </div>
+            <div class="slider-nav">
+                <a href="#slide-1"></a>
+                <a href="#slide-2"></a>
+                <a href="#slide-3"></a>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <%- include('templates/footer.ejs'); -%>
+
+    </section>
+    
+</body>
+</html>

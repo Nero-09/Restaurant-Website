@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="/css/reservation.css">
+    <link href='https://fonts.googleapis.com/css?family=Playfair' rel='stylesheet'>
+
+
+    <title>All Reservation</title>
+</head>
+<body>
+
+
+    <%- include('../templates/navBar.ejs'); -%>
+
+    <div class="wrapper">
+
+        <h1>All Reservation</h1>
+
+<% if (confirmReservation && confirmReservation.length) { %>
+    <p style="color: green;"><%= confirmReservation %></p>
+<% } %>
+
+<% if (cancelReservation && cancelReservation.length) { %>
+    <p style="color: green;"><%= cancelReservation %></p>
+<% } %>
+
+
+        <!-- Waiting for confirmation -->
+        <h2>Needs Confirmation (<%= pending.length %>)</h2>
+
+        <% if (pending.length === 0) { %>
+            <p>No pending reservations.</p>
+        <% } %>
+
+        <% pending.forEach((row) => { %>
+
+            <div class="reservation-description">
+                <p>
+                    <strong>Name: </strong><%= row.username %>
+                    <% if (row.date.toDateString() === new Date().toDateString()) { %>
+                        <span class="badge">Today</span>
+                    <% } %>
+                </p>
+                <p><strong>Phone: </strong>
+                    <% if (row.phone) { %>
+                        <a href="tel:<%= row.phone %>"><%= row.phone %></a>
+                    <% } else { %>
+                        -
+                    <% } %>
+                </p>
+                <p><strong>Time: </strong> <%= row.time %></p>
+                <p><strong>Total People: </strong> <%= row.people %></p>
+                <p><strong>Date: </strong> <%= row.date.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }) %></p>
+            </div>
+            <div class="form-container">
+                <form method="POST" action="/confirm-reservation">
+                    <input type="hidden" name="reservation_id" value="<%= row.reservation_id %>">
+                    <button type="submit">Confirm</button>
+                </form>
+                <form method="POST" action="/cancel-reservation" onsubmit="return confirm('Cancel this reservation?');">
+                    <input type="hidden" name="reservation_id" value="<%= row.reservation_id %>">
+                    <button type="submit">Cancel</button>
+                </form>
+            </div>
+
+        <% }) %>
+
+
+        <!-- Already confirmed -->
+        <h2>Confirmed (<%= confirmed.length %>)</h2>
+
+        <% if (confirmed.length === 0) { %>
+            <p>No confirmed reservations.</p>
+        <% } %>
+
+        <% confirmed.forEach((row) => { %>
+
+            <div class="reservation-description">
+                <p>
+                    <strong>Name: </strong><%= row.username %>
+                    <% if (row.date.toDateString() === new Date().toDateString()) { %>
+                        <span class="badge">Today</span>
+                    <% } %>
+                </p>
+                <p><strong>Phone: </strong>
+                    <% if (row.phone) { %>
+                        <a href="tel:<%= row.phone %>"><%= row.phone %></a>
+                    <% } else { %>
+                        -
+                    <% } %>
+                </p>
+                <p><strong>Time: </strong> <%= row.time %></p>
+                <p><strong>Total People: </strong> <%= row.people %></p>
+                <p><strong>Date: </strong> <%= row.date.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }) %></p>
+            </div>
+            <div class="form-container">
+                <form method="POST" action="/cancel-reservation" onsubmit="return confirm('Cancel this reservation?');">
+                    <input type="hidden" name="reservation_id" value="<%= row.reservation_id %>">
+                    <button type="submit">Cancel</button>
+                </form>
+            </div>
+
+        <% }) %>
+
+    </div>
+
+    <%- include('../templates/footer.ejs'); -%>
+
+</body>
+</html>
