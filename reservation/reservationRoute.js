@@ -19,11 +19,11 @@ routes.get('/all-reservation',isAdmin, adminReservation);
 
 // Confirm reservation request for admin
 const { confirmReservation } = require('./reservationController');
-routes.post('/confirm-reservation', confirmReservation);
+routes.post('/confirm-reservation',isAdmin, confirmReservation);
 
 // Cancel reservation request for admin
 const { cancelReservation } = require('./reservationController');
-routes.post('/cancel-reservation', cancelReservation);
+routes.post('/cancel-reservation',isAdmin, cancelReservation);
 
 // // Verified Reservation page
 // const { verifiedReservation } = require('./reservationController');
