@@ -1,138 +1,167 @@
 body {
     margin: 0;
     padding: 0;
+    background: #000000;
 }
 
+.menu-wrapper {
+    --ivory: #efe8dc;
+    --brass: #c6a15b;
+    --muted: #aaa298;
+    --line: rgba(198, 161, 91, 0.3);
 
-#quote-text{
-    font-size: 4.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 6rem 2rem;
+    color: var(--ivory);
+    font-family: "Jost", sans-serif;
+    font-weight: 300;
 }
 
-.menu-wrapper{
-    background-color: rgb(25, 22, 26);
-    margin: 5rem;
+.menu-wrapper h1,
+.menu-wrapper h2,
+.menu-wrapper h3 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 500;
+    margin: 0;
 }
 
-
-.menu-head{
-    text-align: center; 
-    padding-top: 33px;
+.menu-head {
+    text-align: center;
 }
 
-.menu-head a{
-    font-size: 1.5rem;
-    text-decoration: none;
-    color: #EEEEEE;
-    transition: all 0.7s ease;
-    margin: 0 2rem ;
-    
+.menu-head h1 {
+    font-size: clamp(3rem, 8vw, 5rem);
+    line-height: 1.1;
 }
 
-.menu-head a:hover{
-    text-decoration: underline;
-}
-
-.menu-overlay{
+.menu-head nav {
     display: flex;
-    flex-wrap: wrap;
-    gap: 2rem;
-    padding: 1rem;
-    border-bottom: 1px solid rgba(204, 204, 204, 0.2705882353);   
-}
-
-.menu-box{
-    display: flex;
-    flex-wrap: wrap;
     justify-content: center;
-    gap: 2.5rem;
-    margin-top: 3.5rem;
+    gap: 3rem;
+    margin-top: 1.5rem;
+    padding: 1rem 0;
+    border-block: 1px solid var(--line);
 }
 
-.menu-img{
-    width: 150px;
-    flex-shrink: 0;
-    margin-bottom: 2rem;
+.menu-head a {
+    color: var(--ivory);
+    font-size: 1.1rem;
+    text-decoration: none;
+    transition: color 0.3s ease;
 }
 
-
-.menu-img  img{
-    width: 100%;
-    height: 230px;
-    border-radius: 8px;
-    object-fit: cover;
+.menu-head a:hover,
+.menu-head a:focus-visible {
+    color: var(--brass);
 }
 
 #menu,
 #drinks {
-    scroll-margin-top: 80px;
+    scroll-margin-top: 100px;
 }
 
-
-
-.menu-info{
-    display: flex;
-    flex-direction: column;
-    max-width: 500px;
-    padding: 0;
-    margin: 0;
-}
-
-.menu-info p{
-    margin: 0;
-}
-
-.title{
-    margin: 0;
-    font-size: 22px;
-    margin-bottom: 10px;
-    letter-spacing: 1px;
-}
-
-.price{
-    font-size: 19px;
-}
-
-.description{
-    font-size: 19px;
-}
-
-.head-head{
+.menu-wrapper .head-head {
+    margin: 5rem 0 2.5rem;
     text-align: center;
-    margin-top: 2rem;
+    font-size: 2.5rem;
+    color: var(--brass);
 }
 
-@media(max-width: 800px){
-    .menu-box{
-        margin: 0;   
-        padding: 0;     
+.menu-box {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 4rem;
+}
+
+.menu-item {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr);
+    /* gap: 1.5rem; */
+    gap: 7rem;
+    align-items: center;
+    padding: 1.75rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.menu-item img {
+    width: 200px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 60px 60px 4px 4px; /* arched frame */
+}
+
+.menu-item .row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+}
+
+.menu-item h3 {
+    font-size: 1.6rem;
+}
+
+/* dotted line between dish name and price */
+.menu-item .row::after {
+    content: "";
+    order: 1;
+    flex: 1;
+    min-width: 1rem;
+    border-bottom: 1px dotted var(--line);
+}
+
+.menu-item .price {
+    order: 2;
+    white-space: nowrap;
+    color: var(--brass);
+    font-size: 1.1rem;
+}
+
+.menu-item p {
+    margin: 0.6rem 0 0;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+@media (max-width: 850px) {
+    .menu-wrapper {
+        padding: 5rem 1.25rem 3rem;
     }
 
-   .menu-head{
-        display: flex;
-        flex-direction: column;
-        align-items: center;
+    .menu-box {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .menu-item {
+        grid-template-columns: 80px minmax(0, 1fr);
         gap: 1rem;
     }
 
-
-
-    .menu-overlay{
-        flex-direction: column;
-        align-items: center;
-        gap: 1.rem;
+    .menu-item img {
+        width: 80px;
+        height: 105px;
     }
 
-    .menu-img{
-        width: 100%; 
-        max-width: 200px;
+    .menu-item h3 {
+        font-size: 1.35rem;
     }
+}
 
-    .menu-head a{
-        font-size: 1.3rem;
-    }
+.menu-item img {
+    transition: transform 0.4s ease;
+}
 
-    .menu-wrapper{
-        background-color:black;
-        margin: 1rem;
-    }
+.menu-item:hover img {
+    transform: scale(1.05);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .menu-item img { transition: none; }
+    html { scroll-behavior: auto; }
 }
